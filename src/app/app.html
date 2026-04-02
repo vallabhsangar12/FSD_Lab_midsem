@@ -1,0 +1,49 @@
+<h2>Angular HTTP CRUD - User Management</h2>
+
+<!-- Add / Edit Form -->
+<h3>{{ editMode ? 'Edit User' : 'Add User' }}</h3>
+<form (ngSubmit)="editMode ? updateUser() : addUser()">
+  <label>Name:</label><br>
+  <input type="text" [(ngModel)]="newUser.name" name="name" required /><br><br>
+
+  <label>Email:</label><br>
+  <input type="email" [(ngModel)]="newUser.email" name="email" required /><br><br>
+
+  <label>Phone:</label><br>
+  <input type="text" [(ngModel)]="newUser.phone" name="phone" /><br><br>
+
+  <button type="submit">{{ editMode ? 'Update User' : 'Add User' }}</button>
+  @if (editMode) {
+    <button type="button" (click)="resetForm()">Cancel</button>
+  }
+</form>
+
+<hr>
+
+<!-- User List Table -->
+<h3>User List</h3>
+<table border="1" cellpadding="8" cellspacing="0">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Phone</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (user of users; track user.id) {
+      <tr>
+        <td>{{ user.id }}</td>
+        <td>{{ user.name }}</td>
+        <td>{{ user.email }}</td>
+        <td>{{ user.phone }}</td>
+        <td>
+          <button (click)="editUser(user)">Edit</button>
+          <button (click)="deleteUser(user.id)">Delete</button>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
